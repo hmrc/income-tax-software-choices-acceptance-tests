@@ -19,11 +19,12 @@ package uk.gov.hmrc.test.ui.specs
 import uk.gov.hmrc.test.ui.pages.*
 import uk.gov.hmrc.test.ui.pages.AccountingPeriodPage.AccountingPeriod.SixthToFifth
 import uk.gov.hmrc.test.ui.pages.AdditionalIncomePage.AdditionalIncome
+import uk.gov.hmrc.test.ui.pages.AdditionalIncomePage.AdditionalIncome.TrustsOrEstates
 import uk.gov.hmrc.test.ui.pages.BusinessIncomePage.BusinessIncome.{ForeignProperty, SelfEmployment, UKProperty}
 import uk.gov.hmrc.test.ui.pages.HowYouFindSoftwarePage.JourneyType.Check
 import uk.gov.hmrc.test.ui.pages.OtherItemsPage.OtherItems
-import uk.gov.hmrc.test.ui.pages.OtherItemsPage.OtherItems.StudentLoan
-import uk.gov.hmrc.test.ui.pages.UserTypePage.UserType.SoleTraderOrLandlord
+import uk.gov.hmrc.test.ui.pages.OtherItemsPage.OtherItems.{AveragingRelief, ResidenceAndFigRegime, StudentLoan}
+import uk.gov.hmrc.test.ui.pages.UserTypePage.UserType.{Agent, SoleTraderOrLandlord}
 
 class CheckJourneySpec extends BaseSpec {
 
@@ -171,7 +172,7 @@ class CheckJourneySpec extends BaseSpec {
       SoftwareResultsPage.onPage()
     }
 
-    Scenario("User checks if they need additional software") {
+    Scenario("User checks software and is told that they need additional software") {
 
       Given("I navigate to the index route")
       IndexPage.goTo()
@@ -183,14 +184,14 @@ class CheckJourneySpec extends BaseSpec {
       EnterSoftwareNamePage.enterAndSelectSoftwareName("Google Sheets")
       EnterSoftwareNamePage.submitPage()
 
-      And("I should be taken to the You will need Additional Software ")
+      And("I should be taken to the You will need Additional Software page")
       NeedAdditionalSoftwarePage.submitPage()
 
       Then("I select 'I’m a sole trader, a landlord or both' and click continue")
       UserTypePage.selectUserType(SoleTraderOrLandlord)
     }
 
-    Scenario("User checks if their software is not listed") {
+    Scenario("User checks and their software is not listed") {
 
       Given("I navigate to the index route")
       IndexPage.goTo()
@@ -209,7 +210,7 @@ class CheckJourneySpec extends BaseSpec {
 
     }
 
-    Scenario("User checks if their software is in development") {
+    Scenario("User checks and their software is in development") {
 
       Given("I navigate to the index route")
       IndexPage.goTo()
@@ -295,6 +296,41 @@ class CheckJourneySpec extends BaseSpec {
 
       Then("I am on the fully compatible page")
       FullyCompatiblePage.onPage()
+    }
+
+    Scenario("User checks software when requiring a new non-mandated income type") {
+
+      Given("I navigate to the index route")
+      IndexPage.goTo()
+
+      And("I select 'Check' and click continue")
+      HowYouFindSoftwarePage.selectJourney(HowYouFindSoftwarePage.JourneyType.Check)
+
+      And("I type in my software name 'vendor 09'  and click continue")
+      EnterSoftwareNamePage.enterAndSelectSoftwareName("vendor 09")
+      EnterSoftwareNamePage.submitPage()
+
+      And("I select 'I’m an agent working on behalf of a client' and click continue")
+      UserTypePage.selectUserType(Agent)
+
+      When("I select my business income sources and click continue")
+      BusinessIncomePage.selectBusinessIncomes(Seq(SelfEmployment, UKProperty, ForeignProperty))
+
+      And("I select my additional income sources and click continue")
+      AdditionalIncomePage.selectAdditionalIncomes(Seq(TrustsOrEstates))
+
+      And("I select my other income sources and click continue")
+      OtherItemsPage.selectOtherItems(Seq(AveragingRelief, ResidenceAndFigRegime))
+
+      And("I select my accounting period and click continue")
+      AccountingPeriodPage.selectAccountingPeriods(Seq(SixthToFifth))
+
+      And("On the CYA page I click confirm and continue")
+      CheckYourAnswersPage.onPage()
+      CheckYourAnswersPage.submitPage()
+
+      Then("I am on the to be confirmed check page")
+      ToBeConfirmedCheckPage.onPage()
     }
   }
 }

@@ -30,7 +30,7 @@ class FindJourneySpec extends BaseSpec {
 
   Feature("Find journey") {
 
-    Scenario("Individual answers pre-search questions and finds out more information about a software vendor") {
+    Scenario("Individual answers pre-search questions and finds information about software vendors") {
 
       Given("I navigate to the index route")
       IndexPage.goTo()
@@ -76,7 +76,7 @@ class FindJourneySpec extends BaseSpec {
       ProductDetailsPage.onPage()
     }
 
-    Scenario("Agent answers pre-search questions and finds out more information about a software vendor") {
+    Scenario("Agent answers pre-search questions and finds information about software vendors") {
 
       Given("I navigate to the index route")
       IndexPage.goTo()
@@ -253,6 +253,43 @@ class FindJourneySpec extends BaseSpec {
       CheckYourAnswersPage.submitPage()
 
       Then("I am on the software results page")
+      SoftwareResultsPage.onPage(isUnguided = false)
+    }
+
+    Scenario(
+      "Agent selects non-mandated income types, see the interstitial page, then finds information about software vendors"
+    ) {
+
+      Given("I navigate to the index route")
+      IndexPage.goTo()
+
+      And("I select the 'Find' option and click continue")
+      HowYouFindSoftwarePage.selectJourney(Find)
+
+      When("I select 'I’m an agent working on behalf of a client' and click continue")
+      UserTypePage.selectUserType(Agent)
+
+      When("I select my business income sources and click continue")
+      BusinessIncomePage.selectBusinessIncomes(Seq(UKProperty))
+
+      And("I select my additional income sources and click continue")
+      AdditionalIncomePage.selectAdditionalIncomes(Seq(TrustsOrEstates))
+
+      And("I select my other income sources and click continue")
+      OtherItemsPage.selectOtherItems(Seq(AveragingRelief, ResidenceAndFigRegime))
+
+      And("I select my two accounting periods and click continue")
+      AccountingPeriodPage.selectAccountingPeriods(Seq(SixthToFifth, FirstToThirtyFirst))
+
+      And("On the CYA page I click confirm and continue")
+      CheckYourAnswersPage.onPage()
+      CheckYourAnswersPage.submitPage()
+
+      And("I am on the to be confirmed find page and continue")
+      ToBeConfirmedFindPage.onPage()
+      ToBeConfirmedFindPage.submitPage()
+
+      Then("On the software results page")
       SoftwareResultsPage.onPage(isUnguided = false)
     }
 
