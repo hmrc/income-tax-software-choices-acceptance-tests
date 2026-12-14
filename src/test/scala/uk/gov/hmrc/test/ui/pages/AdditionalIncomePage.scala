@@ -29,7 +29,8 @@ object AdditionalIncomePage extends BasePage {
     case PartnerIncome extends AdditionalIncome("additionalIncome-6")
     case ForeignDividends extends AdditionalIncome("additionalIncome-7")
     case ForeignInterest extends AdditionalIncome("additionalIncome-8")
-    case NoneOfThese extends AdditionalIncome("additionalIncome-10")
+    case TrustsOrEstates extends AdditionalIncome("additionalIncome-9")
+    case NoneOfThese extends AdditionalIncome("additionalIncome-11")
 
   def selectAdditionalIncomes(additionalIncome: Seq[AdditionalIncome]): Unit = {
     assertUrl(url)

@@ -29,7 +29,9 @@ object OtherItemsPage extends BasePage {
     case MarriageAllowance extends OtherItems("otherItems-6")
     case VoluntaryClass2NationalInsurance extends OtherItems("otherItems-7")
     case HighIncomeChildBenefitCharge extends OtherItems("otherItems-8")
-    case NoneOfThese extends OtherItems("otherItems-10")
+    case AveragingRelief extends OtherItems("otherItems-9")
+    case ResidenceAndFigRegime extends OtherItems("otherItems-10")
+    case NoneOfThese extends OtherItems("otherItems-12")
 
   def selectOtherItems(otherItems: Seq[OtherItems]): Unit = {
     assertUrl(url)
